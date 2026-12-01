@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class DashComponent : MonoBehaviour
 {
-    [SerializeField] Transform _target;
+    [SerializeField] Controlable _controlable;
 
     [SerializeField] float _dashDistance = 5f;
     public float _dashDuration = 0.15f;
@@ -20,7 +20,7 @@ public class DashComponent : MonoBehaviour
         if (_isDashing || _cooldownTimer > 0f)
             return;
 
-        _dashDirection = _target.transform.forward;
+        _dashDirection = _controlable.GetForward();
         _dashTimer = _dashDuration;    
         _isDashing = true;
     }
@@ -36,7 +36,7 @@ public class DashComponent : MonoBehaviour
             return;
 
         float dashSpeed = _dashDistance / _dashDuration;
-        _target.Translate(_dashDirection * dashSpeed * Time.deltaTime, Space.World);
+        _controlable.AddForceToFrame(_dashDirection, dashSpeed * Time.deltaTime);
 
         _dashTimer -= Time.deltaTime;
         if (_dashTimer <= 0f)

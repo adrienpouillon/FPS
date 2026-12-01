@@ -1,6 +1,4 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 using static PhysicsProxy;
 public class Climbing : MonoBehaviour
 {
@@ -9,7 +7,7 @@ public class Climbing : MonoBehaviour
 
     [Header("Component Required")]
     [SerializeField] Transform _target;
-    [SerializeField] Rigidbody _rb;
+    [SerializeField] Controlable _controlable;
     [SerializeField] PhysicsProxy _physicsProxy;
 
 
@@ -34,12 +32,12 @@ public class Climbing : MonoBehaviour
     {
         if (_touchingLadder)
         {
-            _rb.useGravity = false;
-            _rb.AddForce(Vector3.up * 15);
+            _controlable.ActiveGravity(false);
+            _controlable.AddForceToFrame(Vector3.up, 15f);
         }
         else
         {
-            _rb.useGravity = true;
+            _controlable.ActiveGravity(true);
         }
         _touchingLadder = false;
 

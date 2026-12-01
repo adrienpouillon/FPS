@@ -7,7 +7,6 @@ public class Movement : MonoBehaviour
     [SerializeField] Controlable _controlable;
     //[SerializeField] Rigidbody _rb;
     //[SerializeField] Transform _transform;
-    [SerializeField] Climbing _climbing;
 
     [Header("Conf")]
     [SerializeField] float _speedMovement;
@@ -40,10 +39,11 @@ public class Movement : MonoBehaviour
         //move
         if (_direction.x != 0f || _direction.z != 0f)
         {
-            _controlable.(_direction * (_speedMovement * Time.deltaTime), Space.World);
+            Debug.Log("Force Move" + _direction);
+            _controlable.AddForceToFrame(_direction, _speedMovement * Time.deltaTime);
             Vector3 ff = _direction;
             ff.y = 0f;
-            _controlable.forward = ff;
+            _controlable.SetForward(ff);
 
             _animator?.SetBool(_directionNameAnimator, true);
         }

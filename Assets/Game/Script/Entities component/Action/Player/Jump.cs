@@ -4,7 +4,8 @@ using UnityEngine;
 public class Jump : MonoBehaviour
 {
     [Header("Dependances")]
-    [SerializeField] Rigidbody _rb;
+    [SerializeField] Controlable _controlable;
+    //[SerializeField] Rigidbody _rb;
     [SerializeField] GameObject _footPosition;
     [SerializeField] float _jumpForce;
 
@@ -51,7 +52,7 @@ public class Jump : MonoBehaviour
             //_animator?.SetBool(_jumpNameAnimator, false);
             if (_wantToJump)
             {
-                _rb.AddForce(Vector3.up * _jumpForce);
+                _controlable.AddForceToFrame(Vector3.up, _jumpForce);
                 //_animator?.SetBool(_jumpNameAnimator, true);
             }
             _animator?.SetBool(_groundNameAnimator, false);
