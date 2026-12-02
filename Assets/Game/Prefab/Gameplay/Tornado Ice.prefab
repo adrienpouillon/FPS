@@ -36,6 +36,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.3607843
       objectReference: {fileID: 0}
+    - target: {fileID: 3332743734188692873, guid: 09894e2c8003e6a4881ef201d8fb703a, type: 3}
+      propertyPath: _timeToStart
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4270576096305352932, guid: 09894e2c8003e6a4881ef201d8fb703a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

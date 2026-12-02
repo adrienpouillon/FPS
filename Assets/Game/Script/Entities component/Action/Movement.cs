@@ -39,7 +39,6 @@ public class Movement : MonoBehaviour
         //move
         if (_direction.x != 0f || _direction.z != 0f)
         {
-            Debug.Log("Force Move" + _direction);
             _controlable.AddForceToFrame(_direction, _speedMovement * Time.deltaTime);
             Vector3 ff = _direction;
             ff.y = 0f;

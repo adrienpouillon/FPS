@@ -478,6 +478,7 @@ GameObject:
   - component: {fileID: 7271099989648557821}
   - component: {fileID: 3262964660576983737}
   - component: {fileID: 108811701017596873}
+  - component: {fileID: 7151901872816741738}
   - component: {fileID: 874242016484565140}
   m_Layer: 0
   m_Name: Main Camera
@@ -495,7 +496,7 @@ Transform:
   m_GameObject: {fileID: 327490947255952542}
   serializedVersion: 2
   m_LocalRotation: {x: -0.22275871, y: 0.18895689, z: 0.044058084, w: 0.9553705}
-  m_LocalPosition: {x: -6.615676, y: 0.23086262, z: -16.80739}
+  m_LocalPosition: {x: -7.145676, y: 1.3488628, z: -21.41739}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -604,6 +605,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &7151901872816741738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327490947255952542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd1db159bc1e5a24ab95ec76f1a0eaf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpdateTransform
+  _setThis: 1
+  _setOther: 0
+  _transform: {fileID: 7627973043484426995}
 --- !u!114 &874242016484565140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1890,9 +1906,9 @@ MonoBehaviour:
   _dirForceFrame: {x: 0, y: 0, z: 0}
   _scalePowerMomentFrame: 10
   _dirMomentFrame: {x: 0, y: 0, z: 0}
-  _scalePowerForceConst: 0
+  _scalePowerForceConst: 10
   _dirForceConst: {x: 0, y: 0, z: 0}
-  _scalePowerMomentConst: 0
+  _scalePowerMomentConst: 10
   _dirMomentConst: {x: 0, y: 0, z: 0}
   _useGravity: 0
   _signGravity: {x: 0, y: 0, z: 0}
@@ -1901,6 +1917,10 @@ MonoBehaviour:
   _rigidbody: {fileID: 9087322347349251300}
   _useCharacterController: 0
   _characterController: {fileID: 0}
+  _useRawController: 0
+  _rawController: {fileID: 0}
+  _useDebugForce: 0
+  _useDebugMoment: 0
 --- !u!1 &2818039462661360300
 GameObject:
   m_ObjectHideFlags: 0
@@ -1949,17 +1969,21 @@ MonoBehaviour:
   _dirForceFrame: {x: 0, y: 0, z: 0}
   _scalePowerMomentFrame: 10
   _dirMomentFrame: {x: 0, y: 0, z: 0}
-  _scalePowerForceConst: 0
+  _scalePowerForceConst: 10
   _dirForceConst: {x: 0, y: 0, z: 0}
-  _scalePowerMomentConst: 0
+  _scalePowerMomentConst: 10
   _dirMomentConst: {x: 0, y: 0, z: 0}
   _useGravity: 0
   _signGravity: {x: 0, y: 0, z: 0}
   _scalePowerGravity: 0
   _useRigidbody: 0
   _rigidbody: {fileID: 0}
-  _useCharacterController: 1
-  _characterController: {fileID: 4953381590817878600}
+  _useCharacterController: 0
+  _characterController: {fileID: 0}
+  _useRawController: 1
+  _rawController: {fileID: 7873471724795995916}
+  _useDebugForce: 0
+  _useDebugMoment: 0
 --- !u!1 &2823724816408982998
 GameObject:
   m_ObjectHideFlags: 0
@@ -2087,6 +2111,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7627973043484426995}
   - {fileID: 6752521704981092767}
   - {fileID: 379076911785569542}
   - {fileID: 3398399251157837161}
@@ -2341,7 +2366,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7873471724795995916}
-  - component: {fileID: 4953381590817878600}
+  - component: {fileID: 9046484490568011109}
   - component: {fileID: 9087322347349251300}
   m_Layer: 0
   m_Name: Player
@@ -2369,7 +2394,7 @@ Transform:
   - {fileID: 7763053439326148145}
   m_Father: {fileID: 8508776348119404707}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!143 &4953381590817878600
+--- !u!143 &9046484490568011109
 CharacterController:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2536,7 +2561,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _controlable: {fileID: 1494420213557292887}
-  _speedMovement: 10
+  _speedMovement: 100
   _animator: {fileID: 5261012741184404758}
   _directionNameAnimator: Walking
 --- !u!114 &6578454509992354543
@@ -2551,9 +2576,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 334fc15f25302f7458820ac111ee1998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jump
-  _controlable: {fileID: 2906976714174163879}
+  _controlable: {fileID: 1494420213557292887}
   _footPosition: {fileID: 6990072365268823216}
-  _jumpForce: 20
+  _jumpForce: 2
   _animator: {fileID: 5261012741184404758}
   _groundNameAnimator: Jump
 --- !u!114 &3321805152833066885
@@ -2569,7 +2594,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DashComponent
   _controlable: {fileID: 2906976714174163879}
-  _dashDistance: 5
+  _dashDistance: 1
+  _dashForce: 0.5
   _dashDuration: 0.15
   _dashCooldown: 3
   _dashTimer: 0
@@ -24452,9 +24478,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackRangeComponent
   _prefabObject: {fileID: 2481215239367949177, guid: 85252fe8be38b9e418b11ea6046979bb, type: 3}
-  _speedObject: {x: 0, y: 0, z: 5}
-  _damageObject: 10
-  _attackSpeed: 1.5
+  _speedObject: {x: 0, y: 0, z: 20}
+  _damageObject: 20
+  _attackSpeedObject: 0.1
   _useInputController: 1
   _clock: {fileID: 7474125388687053544}
   _objectParentReceptor: {fileID: 4119372186374232626}
@@ -24609,9 +24635,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackRangeComponent
   _prefabObject: {fileID: 192409350676094053, guid: 09894e2c8003e6a4881ef201d8fb703a, type: 3}
-  _speedObject: {x: 0, y: 0, z: 5}
+  _speedObject: {x: 0, y: 0, z: 20}
   _damageObject: 20
-  _attackSpeed: 1
+  _attackSpeedObject: 0.75
   _useInputController: 1
   _clock: {fileID: 1650052607430157067}
   _objectParentReceptor: {fileID: 4119372186374232626}
@@ -24765,6 +24791,37 @@ Transform:
   m_Children:
   - {fileID: 3631838431283466494}
   m_Father: {fileID: 6201115403029763412}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8164453097041927744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7627973043484426995}
+  m_Layer: 0
+  m_Name: PosCamera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7627973043484426995
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8164453097041927744}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.502, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8118429342022106299}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8191590026168066387
 GameObject:
@@ -30022,7 +30079,7 @@ Transform:
   m_GameObject: {fileID: 9025901897689298062}
   serializedVersion: 2
   m_LocalRotation: {x: -0.22275871, y: 0.18895689, z: 0.044058084, w: 0.9553705}
-  m_LocalPosition: {x: -6.615676, y: 0.23086262, z: -16.80739}
+  m_LocalPosition: {x: -7.145676, y: 1.3488628, z: -21.41739}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -30105,7 +30162,7 @@ MonoBehaviour:
     SplineCurvature: 0.5
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: 22.37558
+    Value: 10.69
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
@@ -30115,7 +30172,7 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: -26.24972
+    Value: 5.7
     Center: 17.5
     Range: {x: -30, y: 45}
     Wrap: 0

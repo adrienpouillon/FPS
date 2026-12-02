@@ -1,5 +1,6 @@
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Controlable : MonoBehaviour
 {
@@ -27,6 +28,9 @@ public class Controlable : MonoBehaviour
     [SerializeField] bool _useCharacterController;
     [SerializeField, EnableIf(nameof(_useCharacterController))] CharacterController _characterController;
 
+    [SerializeField] bool _useRawController;
+    [SerializeField, EnableIf(nameof(_useRawController))] Transform _rawController;
+
     [SerializeField] bool _useDebugForce;
     [SerializeField] bool _useDebugMoment;
 
@@ -48,11 +52,18 @@ public class Controlable : MonoBehaviour
         _signGravity = Vector3.up;
         _scalePowerGravity = 1f;
 
-        _rigidbody = GetComponent<Rigidbody>();
+        _rigidbody = GetComponentInParent<Rigidbody>();
         _useRigidbody = _rigidbody != null;
 
-        _characterController = GetComponent<CharacterController>();
+        _characterController = GetComponentInParent<CharacterController>();
         _useCharacterController = _characterController != null;
+
+        Rigidbody rigidbody = GetComponentInParent<Rigidbody>();
+        if (rigidbody != null)
+        {
+            _rawController = rigidbody.transform;
+        }
+        _useRawController = _rawController != null;
 
         _useDebugForce = false;
         _useDebugMoment = false;
@@ -62,6 +73,7 @@ public class Controlable : MonoBehaviour
     {
         if (_rigidbody == null) _rigidbody = null;
         if (_characterController == null) _characterController = null;
+        if (_rawController == null) _rawController = null;
     }
 
     public void SetPosition(Vector3 position)
@@ -74,6 +86,11 @@ public class Controlable : MonoBehaviour
         if (_useCharacterController)
         {
             _characterController.transform.position = position;
+        }
+
+        if(_useRawController)
+        {
+            _rawController.position = position;
         }
     }
 
@@ -88,6 +105,11 @@ public class Controlable : MonoBehaviour
         {
             _characterController.transform.rotation = Quaternion.Euler(rotation);
         }
+
+        if (_useRawController)
+        {
+            _rawController.rotation = Quaternion.Euler(rotation);
+        }
     }
 
     public void SetForward(Vector3 forward)
@@ -100,6 +122,11 @@ public class Controlable : MonoBehaviour
         if (_useCharacterController)
         {
             _characterController.transform.forward = forward;
+        }
+
+        if (_useRawController)
+        {
+            _rawController.forward = forward;
         }
     }
 
@@ -144,7 +171,6 @@ public class Controlable : MonoBehaviour
     public void AddForceToFrame(Vector3 dirFrame, float speedFrame)
     {
         _dirForceFrame += dirFrame * speedFrame;
-        Debug.Log("Force Move" + _dirForceFrame);
     }
 
     public void AddForceToConst(Vector3 dirConst, float speedConst)
@@ -185,6 +211,12 @@ public class Controlable : MonoBehaviour
             ApplyForceCharacterController();
             ApplyMomentCharacterController();
         }
+
+        if (_useRawController)
+        {
+            ApplyForceRawController();
+            ApplyMomentRawController();
+        }
     }
 
     void ApplyForceRidigbody()
@@ -194,7 +226,7 @@ public class Controlable : MonoBehaviour
 
     void ApplyMomentRidigbody()
     {
-        _rigidbody.MoveRotation(GetMoment(_scalePowerMomentFrame, _scalePowerMomentConst));
+        _rigidbody.rotation *= GetMoment(_scalePowerMomentFrame, _scalePowerMomentConst);
     }
 
     void ApplyForceCharacterController()
@@ -207,6 +239,16 @@ public class Controlable : MonoBehaviour
         _characterController.transform.rotation *= GetMoment(_scalePowerMomentFrame, _scalePowerMomentConst);
     }
 
+    void ApplyForceRawController()
+    {
+        _rawController.position += GetForce(_scalePowerForceFrame, _scalePowerForceConst);
+    }
+
+    void ApplyMomentRawController()
+    {
+        _rawController.rotation *= GetMoment(_scalePowerMomentFrame, _scalePowerMomentConst);
+    }
+
     Vector3 GetForce(float scalePowerForceFrame, float scalePowerForceConst)
     {
         Vector3 force = _dirForceFrame * scalePowerForceFrame;
@@ -216,7 +258,7 @@ public class Controlable : MonoBehaviour
         {
             Debug.Log("Next Force Frame" + _dirForceFrame);
             Debug.Log("Next Force Const" + _dirForceConst);
-            Debug.Log("Next Moment All" + (force + forceConst));
+            Debug.Log("Next Force All" + (force + forceConst));
         }
         _dirForceFrame = new Vector3(0f, 0f, 0f);
         return force + forceConst;
@@ -224,8 +266,9 @@ public class Controlable : MonoBehaviour
 
     Quaternion GetMoment(float scalePowerMomentFrame, float scalePowerMomentConst)
     {
-        Quaternion moment = Quaternion.Euler(_dirMomentFrame * Time.deltaTime * scalePowerMomentFrame);
-        Quaternion momentConst = Quaternion.Euler(_dirMomentConst * Time.deltaTime * scalePowerMomentConst);
+        float deltaTime = Time.deltaTime;
+        Quaternion moment = GetQuaternion(_dirMomentFrame, deltaTime, scalePowerMomentFrame);
+        Quaternion momentConst = GetQuaternion(_dirMomentConst, deltaTime, scalePowerMomentConst);
 
         if (_useDebugMoment)
         {
@@ -234,7 +277,21 @@ public class Controlable : MonoBehaviour
             Debug.Log("Next Moment All" + (moment * momentConst));
         }
         _dirForceFrame = new Vector3(0f, 0f, 0f);
+
         return moment * momentConst;
+    }
+
+    Quaternion GetQuaternion(Vector3 dirMoment, float deltaTime, float scalePowerMoment)
+    {
+        Vector3 momentFrame = dirMoment * Time.deltaTime * scalePowerMoment;
+        if (Mathf.Approximately(momentFrame.x, 0f) && Mathf.Approximately(momentFrame.y, 0f) && Mathf.Approximately(momentFrame.z, 0f))
+        {
+            return Quaternion.identity;
+        }
+        else
+        {
+            return Quaternion.Euler(momentFrame);
+        }
     }
 
     public Vector3 GetPosition()
@@ -247,6 +304,11 @@ public class Controlable : MonoBehaviour
         if (_useCharacterController)
         {
             return _characterController.transform.position;
+        }
+
+        if (_useRawController)
+        {
+            return _rawController.position;
         }
         return Vector3.zero;
     }
@@ -261,6 +323,11 @@ public class Controlable : MonoBehaviour
         if (_useCharacterController)
         {
             return _characterController.transform.forward;
+        }
+
+        if (_useRawController)
+        {
+            return _rawController.forward;
         }
         return Vector3.zero;
     }

@@ -334,7 +334,7 @@ MonoBehaviour:
   _useScale: 1
   _posGoal: {x: 0, y: 0, z: 0}
   _scaleGoal: {x: 0, y: 0, z: 0}
-  _timeToStart: 2
+  _timeToStart: 0.5
   _isRollBackAtEnd: 0
   _canDeleteThisObject: 1
   _transformObject: {fileID: 2404875168952403653}
@@ -351,7 +351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 127197876eed9c74881027758a4568d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Clock
-  _time: 7
+  _time: 2
   _autoReset: 0
   _time_process: 0
 --- !u!1 &2326380941020208857

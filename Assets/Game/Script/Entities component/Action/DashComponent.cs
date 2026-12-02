@@ -4,9 +4,10 @@ public class DashComponent : MonoBehaviour
 {
     [SerializeField] Controlable _controlable;
 
-    [SerializeField] float _dashDistance = 5f;
-    public float _dashDuration = 0.15f;
-    public float _dashCooldown = 3f;
+    [SerializeField] float _dashDistance;
+    [SerializeField] float _dashForce;
+    [SerializeField] float _dashDuration;
+    [SerializeField] float _dashCooldown;
 
     Vector3 _dashDirection;
     public float _dashTimer;       
@@ -14,6 +15,15 @@ public class DashComponent : MonoBehaviour
     bool _isDashing;
 
     public bool IsDashing => _isDashing;
+    public float DashCooldown => DashCooldown;
+
+    void Reset()
+    {
+        _dashDistance = 1f;
+        _dashForce = 2f;
+        _dashDuration = 0.15f;
+        _dashCooldown = 3f;
+    }
 
     public void Dash()
     {
@@ -35,7 +45,7 @@ public class DashComponent : MonoBehaviour
         if (!_isDashing)
             return;
 
-        float dashSpeed = _dashDistance / _dashDuration;
+        float dashSpeed = (_dashDistance / _dashDuration) * _dashForce;
         _controlable.AddForceToFrame(_dashDirection, dashSpeed * Time.deltaTime);
 
         _dashTimer -= Time.deltaTime;

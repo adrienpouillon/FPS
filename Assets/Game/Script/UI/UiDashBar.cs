@@ -15,6 +15,6 @@ public class UiDashBar : MonoBehaviour
 
     void Update()
     {
-        _slider.value = 1f - (_dash._cooldownTimer / _dash._dashCooldown);
+        _slider.value = 1f - (_dash._cooldownTimer / _dash.DashCooldown);
     }
 }

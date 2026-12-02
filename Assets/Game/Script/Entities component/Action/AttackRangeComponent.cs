@@ -13,7 +13,7 @@ public class AttackRangeComponent : MonoBehaviour
     [SerializeField] GameObject _prefabObject;
     [SerializeField] Vector3 _speedObject;
     [SerializeField] int _damageObject;
-    [SerializeField] float _attackSpeed;
+    [SerializeField] float _attackSpeedObject;
 
     [Header("Player config")]
     [SerializeField] bool _useInputController;
@@ -48,7 +48,7 @@ public class AttackRangeComponent : MonoBehaviour
     {
         _speedObject = new Vector3(1f, 1f, 1f);
         _damageObject = 1;
-        _attackSpeed = 1f;
+        _attackSpeedObject = 1f;
         _clock = GetComponent<Clock>();
         _animator = GetComponent<Animator>();
 
@@ -151,7 +151,7 @@ public class AttackRangeComponent : MonoBehaviour
         if (attackMeleeComponent != null)
         {
             attackMeleeComponent.Damage = _damageObject;
-            attackMeleeComponent.Clock.TimeClock = _attackSpeed;
+            attackMeleeComponent.Clock.TimeClock = _attackSpeedObject;
         }
     }
 }

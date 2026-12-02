@@ -43,7 +43,7 @@ public class Jump : MonoBehaviour
 
         //Ground detection
         _isGrounded = Physics.Raycast(_footPosition.transform.position, Vector3.down, 0.4f);
-        Debug.DrawRay(_footPosition.transform.position, Vector3.down * 1, Color.red);
+        //Debug.DrawRay(_footPosition.transform.position, Vector3.down * 1, Color.red);
 
 
         //jump action
